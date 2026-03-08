@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Hursley Academy</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#f5f7fb;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:#0d6efd;
+color:white;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+}
+
+nav a:hover{
+color:#ffd43b;
+}
+
+/* CONTACT SECTION */
+
+.contact{
+padding:80px 10%;
+}
+
+.contact h1{
+text-align:center;
+margin-bottom:50px;
+font-size:36px;
+}
+
+.contact-container{
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+}
+
+/* CONTACT INFO */
+
+.contact-info{
+flex:1;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-info h2{
+margin-bottom:20px;
+}
+
+.contact-info p{
+margin:15px 0;
+font-size:16px;
+}
+
+.contact-info i{
+color:#0d6efd;
+margin-right:10px;
+}
+
+/* FORM */
+
+.contact-form{
+flex:1;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-form h2{
+margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:15px;
+}
+
+.contact-form button{
+background:#0d6efd;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:30px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.contact-form button:hover{
+background:#084298;
+}
+
+/* SOCIAL */
+
+.social{
+margin-top:20px;
+}
+
+.social a{
+font-size:20px;
+margin-right:15px;
+color:#0d6efd;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.contact-container{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2 class="logo">Hursley Academy</h2>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="courses.html">Courses</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+
+<section class="contact">
+
+<h1>Contact Us</h1>
+
+<div class="contact-container">
+
+<!-- CONTACT INFO -->
+
+<div class="contact-info">
+
+<h2>Get In Touch</h2>
+
+<p><i class="fa fa-map-marker-alt"></i> Telangana, India</p>
+<p><i class="fa fa-phone"></i> +91 7981779432</p>
+<p><i class="fa fa-envelope"></i> akulapraveenkumar19@gmail.com</p>
+
+<div class="social">
+<a href="#"><i class="fab fa-linkedin"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+</div>
+
+</div>
+
+
+<!-- CONTACT FORM -->
+
+<div class="contact-form">
+
+<h2>Send Message</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<input type="text" placeholder="Subject">
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 Hursley Learning Platform | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>HTML Course Details</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family:Segoe UI;
+margin:0;
+background:#f4f6fb;
+}
+
+/* NAVBAR */
+
+nav{
+background:#1e63d5;
+color:white;
+padding:18px 60px;
+display:flex;
+justify-content:space-between;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:900px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+
+.course-img{
+width:100%;
+border-radius:8px;
+}
+
+/* TITLE */
+
+h1{
+margin-top:15px;
+}
+
+/* STARS */
+
+.stars{
+color:gold;
+font-size:18px;
+}
+
+/* PRICE */
+
+.old{
+text-decoration:line-through;
+color:gray;
+margin-right:8px;
+}
+
+.price{
+color:green;
+font-size:22px;
+font-weight:bold;
+}
+
+/* BUTTON */
+
+.btn{
+background:#1e63d5;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:15px;
+}
+
+/* SYLLABUS */
+
+.syllabus{
+margin-top:30px;
+}
+
+.syllabus li{
+margin:8px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Hursley Academy</h2>
+
+<div>
+<a href="index.html">Home</a>
+<a href="courses.html">Courses</a>
+<a href="register.html">Register</a>
+<a href="login.html">Login</a>
+</div>
+
+</nav>
+
+
+<div class="container">
+
+<img src="https://source.unsplash.com/900x400/?html,code" class="course-img">
+
+<h1>HTML Web Development Course</h1>
+
+<div class="stars">★★★★★</div>
+
+<p>
+<span class="old">$100</span>
+<span class="price">$49</span>
+</p>
+
+<p>
+
+Learn how to build modern websites using **HTML5**.  
+This course covers everything from **basic tags to advanced web structure**.
+
+Perfect for beginners who want to start a **web development career**.
+
+</p>
+
+<p><b>Instructor:</b> John Smith</p>
+<p><b>Duration:</b> 6 Weeks</p>
+<p><b>Level:</b> Beginner</p>
+<p><b>Students Enrolled:</b> 5,200+</p>
+
+<button class="btn" onclick="enroll()">Enroll Now</button>
+
+
+<div class="syllabus">
+
+<h2>Course Syllabus</h2>
+
+<ul>
+
+<li>Introduction to HTML</li>
+
+<li>HTML Document Structure</li>
+
+<li>Text Formatting Tags</li>
+
+<li>Images and Links</li>
+
+<li>Lists and Tables</li>
+
+<li>Forms and Input Fields</li>
+
+<li>Semantic HTML</li>
+
+<li>HTML5 Elements</li>
+
+<li>Responsive Web Design Basics</li>
+
+<li>Build Your First Website</li>
+
+</ul>
+
+</div>
+
+<br>
+<a href=""
+
+<a href="courses.html">
+<button class="btn">⬅ Back to Courses</button>
+</a>
+
+</div>
+
+
+<script>
+
+function enroll(){
+
+alert("You successfully enrolled in HTML Course!")
+
+}
+
+</script>
+
+</body>
+</html>

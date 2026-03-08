@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Test Exam</title>
+
+<style>
+
+body{
+font-family:Segoe UI;
+margin:0;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+/* CONTAINER */
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* INSTRUCTION CARD */
+
+.instructions{
+background:white;
+padding:40px;
+width:420px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.instructions ul{
+text-align:left;
+margin:20px 0;
+}
+
+.start-btn{
+padding:12px 30px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.start-btn:hover{
+background:#084298;
+}
+
+/* QUIZ */
+
+.quiz{
+display:none;
+padding:30px;
+}
+
+.quiz-box{
+background:white;
+max-width:750px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+/* TIMER */
+
+.timer{
+width:70px;
+height:70px;
+border-radius:50%;
+border:6px solid #0d6efd;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+height:8px;
+background:#ddd;
+border-radius:10px;
+margin-bottom:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#0d6efd;
+}
+
+/* QUESTION */
+
+#question{
+font-size:20px;
+margin-bottom:15px;
+}
+
+/* OPTIONS */
+
+.option{
+background:#f1f3f6;
+padding:12px;
+margin-bottom:10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#dbe6ff;
+}
+
+.selected{
+background:#b7ccff;
+}
+
+/* NAVIGATION */
+
+.nav{
+margin-top:20px;
+display:grid;
+grid-template-columns:repeat(10,1fr);
+gap:5px;
+}
+
+.nav button{
+padding:6px;
+border:none;
+background:#e1e5ea;
+cursor:pointer;
+}
+
+/* NEXT BUTTON */
+
+.next{
+margin-top:15px;
+padding:10px 20px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* RESULT */
+
+.result{
+display:none;
+text-align:center;
+background:white;
+max-width:500px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.certificate{
+margin-top:20px;
+padding:20px;
+border:3px solid #0d6efd;
+background:#f9fbff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INSTRUCTIONS -->
+
+<div class="container" id="instructions">
+
+<div class="instructions">
+
+<h1>📘 Mock Test Instructions</h1>
+
+<ul>
+<li>Total Questions: <b>20</b></li>
+<li>Total Time: <b>5 Minutes</b></li>
+<li>Each question has 4 options</li>
+<li>Do not refresh the page</li>
+<li>Test auto submits when time ends</li>
+</ul>
+
+<button class="start-btn" onclick="startExam()">Start Exam</button>
+
+</div>
+</div>
+
+<!-- QUIZ -->
+
+<div class="quiz" id="quizPage">
+
+<div class="quiz-box">
+
+<div class="header">
+<h2>Mock Test</h2>
+<div class="timer" id="time">300</div>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<button class="next" onclick="nextQuestion()">Next</button>
+
+<div class="nav" id="nav"></div>
+
+</div>
+
+</div>
+
+<!-- RESULT -->
+
+<div class="result" id="result"></div>
+
+<script>
+
+/* QUESTIONS */
+
+const questions=[
+
+{q:"What does HTML stand for?",o:["Hyper Text Markup Language","Home Tool Markup Language","Hyperlinks and Text Markup Language","High Text Machine Language"],a:0},
+
+{q:"Who is the creator of HTML?",o:["Tim Berners-Lee","Bill Gates","Steve Jobs","Mark Zuckerberg"],a:0},
+
+{q:"Which tag is used for the largest heading?",o:["<h6>","<heading>","<h1>","<head>"],a:2},
+
+{q:"Which tag is used to create a paragraph?",o:["<p>","<para>","<text>","<paragraph>"],a:0},
+
+{q:"Which HTML tag is used to display images?",o:["<image>","<img>","<pic>","<photo>"],a:1},
+
+{q:"Which attribute is used to provide image path?",o:["src","link","href","path"],a:0},
+
+{q:"Which tag creates a hyperlink?",o:["<a>","<link>","<href>","<url>"],a:0},
+
+{q:"Which attribute is used inside <a> tag?",o:["src","href","link","url"],a:1},
+
+{q:"Which tag is used to create an unordered list?",o:["<ul>","<ol>","<li>","<list>"],a:0},
+
+{q:"Which tag is used for list items?",o:["<li>","<list>","<item>","<ul>"],a:0},
+
+{q:"Which tag is used to create a table?",o:["<table>","<tr>","<td>","<tab>"],a:0},
+
+{q:"Which tag defines a table row?",o:["<td>","<tr>","<row>","<table-row>"],a:1},
+
+{q:"Which tag defines table data?",o:["<td>","<data>","<tr>","<cell>"],a:0},
+
+{q:"Which HTML element is used for inserting a line break?",o:["<lb>","<break>","<br>","<line>"],a:2},
+
+{q:"Which tag is used to create forms?",o:["<form>","<input>","<textbox>","<field>"],a:0},
+
+{q:"Which input type is used for passwords?",o:["text","password","pass","secure"],a:1},
+
+{q:"Which tag is used for a button?",o:["<button>","<btn>","<click>","<press>"],a:0},
+
+{q:"Which tag defines the document title?",o:["<title>","<head>","<meta>","<header>"],a:0},
+
+{q:"Which tag is used for adding CSS inside HTML?",o:["<style>","<css>","<design>","<script>"],a:0},
+
+{q:"Which tag is used to include JavaScript?",o:["<script>","<js>","<javascript>","<code>"],a:0}
+
+]
+let index=0
+let score=0
+let answers=[]
+
+const question=document.getElementById("question")
+const options=document.getElementById("options")
+const progress=document.getElementById("progress")
+const nav=document.getElementById("nav")
+
+/* START EXAM */
+
+function startExam(){
+
+document.getElementById("instructions").style.display="none"
+
+document.getElementById("quizPage").style.display="block"
+
+document.documentElement.requestFullscreen()
+
+loadQuestion()
+
+startTimer()
+
+}
+
+/* LOAD QUESTION */
+
+function loadQuestion(){
+
+let q=questions[index]
+
+question.innerText=(index+1)+". "+q.q
+
+options.innerHTML=""
+
+q.o.forEach((opt,i)=>{
+
+let div=document.createElement("div")
+
+div.className="option"
+
+div.innerText=opt
+
+if(answers[index]==i)div.classList.add("selected")
+
+div.onclick=()=>{
+
+answers[index]=i
+
+document.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"))
+
+div.classList.add("selected")
+
+}
+
+options.appendChild(div)
+
+})
+
+progress.style.width=(index/questions.length*100)+"%"
+
+}
+
+/* NEXT */
+
+function nextQuestion(){
+
+index++
+
+if(index<questions.length){
+
+loadQuestion()
+
+}else{
+
+finish()
+
+}
+
+}
+
+/* NAVIGATION */
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("button")
+
+b.innerText=i+1
+
+b.onclick=()=>{
+
+index=i
+
+loadQuestion()
+
+}
+
+nav.appendChild(b)
+
+}
+
+/* FINISH */
+
+function finish(){
+
+questions.forEach((q,i)=>{
+
+if(answers[i]==q.a)score++
+
+})
+
+document.getElementById("quizPage").style.display="none"
+
+let pass=score>=12
+
+document.getElementById("result").style.display="block"
+
+document.getElementById("result").innerHTML=`
+
+<h2>Test Completed</h2>
+
+<h3>Score: ${score} / ${questions.length}</h3>
+
+${pass ? `
+<div class="certificate">
+<h2>Certificate of Completion</h2>
+<p>You passed the Mock Test 🎉</p>
+</div>
+` : `<p>Try again to pass</p>`}
+
+`
+
+}
+
+/* TIMER */
+
+let time=300
+
+const timer=document.getElementById("time")
+
+function startTimer(){
+
+let interval=setInterval(()=>{
+
+time--
+
+timer.innerText=time
+
+if(time<=0){
+
+clearInterval(interval)
+
+finish()
+
+}
+
+},1000)
+
+}
+
+</script>
+
+</body>
+</html>
